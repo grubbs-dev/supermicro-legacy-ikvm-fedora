@@ -14,4 +14,4 @@ sudo dnf install -y   java-1.8.0-openjdk   java-1.8.0-openjdk-devel   libnsl   x
 
 echo
 echo "Compatibility toolbox setup complete."
-echo "Place your extracted legacy viewer files in ~/leviathan-ikvm."
+echo "Place your extracted legacy viewer files in ~/supermicro-ikvm."

@@ -9,7 +9,7 @@ set -e
 
 DISPLAY_NUM=:100
 JDK8=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.432.b06-3.fc39.x86_64
-IKVM_DIR="${IKVM_DIR:-$HOME/leviathan-ikvm}"
+IKVM_DIR="${IKVM_DIR:-$HOME/supermicro-ikvm}"
 
 # Find the newest Supermicro JNLP file.
 JNLP=$(find "$HOME/Downloads" \

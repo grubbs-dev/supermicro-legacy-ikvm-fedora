@@ -2,7 +2,7 @@
 
 ## Working Local Directory
 
-~/leviathan-ikvm
+~/supermicro-ikvm
 
 Do not confuse this with ~/legacy-ikvm.
 
@@ -48,11 +48,11 @@ Audio should be disabled with:
 
 Host launcher:
 
-~/.local/bin/leviathan-kvm
+~/.local/bin/supermicro-ikvm
 
 Desktop launcher:
 
-~/.local/share/applications/leviathan-kvm.desktop
+~/.local/share/applications/supermicro-ikvm.desktop
 
 ## If Authentication Stops Working
 
@@ -64,6 +64,6 @@ The JNLP file may contain temporary session credentials and should never be publ
 
 The working viewer files are stored under:
 
-~/leviathan-ikvm
+~/supermicro-ikvm
 
 The repository intentionally does not contain proprietary Supermicro or ATEN binaries.
