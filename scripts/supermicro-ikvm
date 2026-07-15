@@ -1,0 +1,91 @@
+#!/usr/bin/env bash
+
+set -e
+
+TOOLBOX="jnlp-fedora39"
+
+toolbox run -c "$TOOLBOX" bash -lc '
+set -e
+
+DISPLAY_NUM=:100
+JDK8=/usr/lib/jvm/java-1.8.0-openjdk-1.8.0.432.b06-3.fc39.x86_64
+IKVM_DIR="${IKVM_DIR:-$HOME/leviathan-ikvm}"
+
+# Find the newest Supermicro JNLP file.
+JNLP=$(find "$HOME/Downloads" \
+    -maxdepth 1 \
+    -type f \
+    -name "launch*.jnlp" \
+    -printf "%T@ %p\n" 2>/dev/null \
+    | sort -nr \
+    | head -1 \
+    | cut -d" " -f2-)
+
+if [[ -z "$JNLP" || ! -f "$JNLP" ]]; then
+    echo "ERROR: No launch.jnlp file found in ~/Downloads."
+    echo
+    echo "Open your Supermicro IPMI page and click Launch Console first."
+    read -rp "Press Enter to close..."
+    exit 1
+fi
+
+cleanup() {
+    [[ -n "${IKVM_PID:-}" ]] && kill "$IKVM_PID" 2>/dev/null || true
+    xpra stop "$DISPLAY_NUM" >/dev/null 2>&1 || true
+}
+
+trap cleanup EXIT INT TERM
+
+# Remove any stale session.
+xpra stop "$DISPLAY_NUM" >/dev/null 2>&1 || true
+sleep 1
+
+# Start the isolated display with audio completely disabled.
+xpra start "$DISPLAY_NUM" \
+    --daemon=yes \
+    --systemd-run=no \
+    --speaker=no \
+    --microphone=no \
+    --webcam=no \
+    --printing=no
+
+# Give Xpra a moment to initialize.
+for i in {1..20}; do
+    if xpra list 2>/dev/null | grep -q "LIVE.*100"; then
+        break
+    fi
+    sleep 0.25
+done
+
+# Read the current session arguments from the JNLP.
+mapfile -t ARGS < <(
+    sed -n "s:.*<argument>\(.*\)</argument>.*:\1:p" "$JNLP"
+)
+
+if [[ ${#ARGS[@]} -eq 0 ]]; then
+    echo "ERROR: Could not read connection arguments from:"
+    echo "$JNLP"
+    exit 1
+fi
+
+# Launch the ancient Supermicro viewer inside Xpra.
+DISPLAY="$DISPLAY_NUM" \
+"$JDK8/bin/java" \
+    -Djava.library.path="$IKVM_DIR" \
+    -cp "$IKVM_DIR/iKVM.jar" \
+    tw.com.aten.ikvm.KVMMain \
+    "${ARGS[@]}" &
+
+IKVM_PID=$!
+
+# Wait briefly for the viewer window.
+sleep 2
+
+# Open the viewer at our preferred scale.
+xpra attach "$DISPLAY_NUM" \
+    --desktop-scaling=125% \
+    --speaker=no \
+    --microphone=no
+
+wait "$IKVM_PID" 2>/dev/null || true
+'

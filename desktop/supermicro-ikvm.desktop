@@ -1,0 +1,9 @@
+[Desktop Entry]
+Name=Supermicro Remote Console
+Comment=Open a legacy Supermicro IPMI iKVM console
+Exec=sh -lc '$HOME/.local/bin/supermicro-ikvm'
+Icon=computer
+Terminal=false
+Type=Application
+Categories=System;Network;
+StartupNotify=true

@@ -1,0 +1,15 @@
+*.jnlp
+*.jar
+*.pack.gz
+*.so
+*.pem
+*.key
+*.crt
+*.log
+*.trace
+*.tmp
+*.swp
+*~
+.DS_Store
+.vscode/
+.idea/
