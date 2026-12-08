@@ -52,6 +52,10 @@ Do not publish:
 
 This repository contains documentation and helper scripts only.
 
+## Infrastructure project boundary
+
+This repository documents a Fedora iKVM compatibility workflow; it is not the source of truth for GrubbsNet, BLACKSITE, or LEVIATHAN infrastructure state. The December 6, 2026 commissioning record is intentionally not reproduced here. In particular, this project must not be used to infer SMART-test completion, a Proxmox upgrade, full BMC hardening, native restore capability, or verified Tailscale connectivity. Keep commissioning evidence, topology, inventory, and operational decisions in the designated infrastructure documentation, without copying private addresses, credentials, keys, or raw diagnostic backups into this public repository.
+
 ## Toolbox Setup
 
 Create a Fedora 39 toolbox named `jnlp-fedora39`.
